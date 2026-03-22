@@ -8,6 +8,10 @@ import { connectToSocket } from "./controllers/socketManager.js";
 
 import cors from "cors";
 import userRoutes from "./routes/users.routes.js";
+import dotenv from "dotenv";
+dotenv.config();
+console.log("ENV MONGO_URI =", process.env.MONGO_URI);
+
 
 const app = express();
 const server = createServer(app);
@@ -20,10 +24,12 @@ app.use(express.json({ limit: "40kb" }));
 app.use(express.urlencoded({ limit: "40kb", extended: true }));
 
 app.use("/api/v1/users", userRoutes);
+let url = "mongodb://127.0.0.1:27017/zoom";
+let url2 = process.env.MONGO_URI; 
 
 const start = async () => {
     app.set("mongo_user")
-    const connectionDb = await mongoose.connect("mongodb+srv://imdigitalashish:imdigitalashish@cluster0.cujabk4.mongodb.net/")
+    const connectionDb = await mongoose.connect(url);
 
     console.log(`MONGO Connected DB HOst: ${connectionDb.connection.host}`)
     server.listen(app.get("port"), () => {
@@ -33,7 +39,5 @@ const start = async () => {
 
 
 }
-
-
 
 start();
